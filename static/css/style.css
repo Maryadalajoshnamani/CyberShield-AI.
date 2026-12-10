@@ -1,0 +1,656 @@
+
+/* ==========================================
+   CYBERSHIELD AI - COMPLETE DASHBOARD CSS
+========================================== */
+
+
+/* ==========================================
+   GLOBAL STYLES
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b1120;
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 0;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+    text-align: center;
+    padding: 35px 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #60a5fa;
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.header h2 {
+    color: #ffffff;
+    font-size: 25px;
+}
+
+
+/* ==========================================
+   GENERAL SECTIONS
+========================================== */
+
+.section {
+    background: #111c33;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    border: 1px solid #26344d;
+}
+
+.section h2 {
+    color: #60a5fa;
+    margin-bottom: 18px;
+}
+
+
+/* ==========================================
+   SECURITY OVERVIEW
+========================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px 15px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #334155;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: #60a5fa;
+}
+
+.card h3 {
+    color: #cbd5e1;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+.threat-card p {
+    color: #f87171;
+}
+
+.safe-card p {
+    color: #4ade80;
+}
+
+
+/* ==========================================
+   SYSTEM STATUS
+========================================== */
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.status-indicator {
+    width: 11px;
+    height: 11px;
+    background: #22c55e;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+
+/* ==========================================
+   DETECTION SECTION
+========================================== */
+
+.detection-section > p {
+    color: #cbd5e1;
+    margin-bottom: 18px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    background: #64748b;
+    cursor: not-allowed;
+}
+
+.detection-result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #1e293b;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    overflow-wrap: anywhere;
+}
+
+.detection-report h2 {
+    margin: 12px 0;
+}
+
+.detection-report h3 {
+    color: #60a5fa;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.detection-report p {
+    margin: 10px 0;
+}
+
+.detection-report ul {
+    padding-left: 25px;
+    margin: 10px 0;
+}
+
+.detection-report li {
+    margin-bottom: 8px;
+}
+
+.detection-report hr {
+    border: none;
+    border-top: 1px solid #475569;
+    margin: 20px 0;
+}
+
+.saved-message {
+    color: #4ade80;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   THREAT ALERT MANAGEMENT
+========================================== */
+
+.alert-section {
+    border: 1px solid #7f1d1d;
+    background: linear-gradient(
+        145deg,
+        #111c33,
+        #172033
+    );
+}
+
+.alert-section > h2 {
+    color: #f87171;
+}
+
+.alert-section > p {
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+
+/* ALERT SUMMARY CARDS */
+
+.alert-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0 30px;
+}
+
+.alert-stats .card {
+    padding: 22px 12px;
+}
+
+.alert-stats .card h3 {
+    font-size: 15px;
+}
+
+.alert-stats .card p {
+    font-size: 28px;
+}
+
+
+/* INDIVIDUAL ALERT CARD STYLING */
+
+.alert-stats .card:nth-child(1) {
+    border-top: 3px solid #ef4444;
+}
+
+.alert-stats .card:nth-child(2) {
+    border-top: 3px solid #f59e0b;
+}
+
+.alert-stats .card:nth-child(3) {
+    border-top: 3px solid #3b82f6;
+}
+
+.alert-stats .card:nth-child(4) {
+    border-top: 3px solid #22c55e;
+}
+
+
+/* ALERT HISTORY CONTAINER */
+
+.alert-history {
+    margin-top: 25px;
+    padding: 22px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+}
+
+.alert-history h3 {
+    color: #f87171;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.alert-history > p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+
+/* ALERT STATUS MESSAGE */
+
+#alerts-status {
+    color: #4ade80;
+    font-size: 13px;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+
+/* ALERT TABLE */
+
+.alert-history table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+.alert-history th,
+.alert-history td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.alert-history th {
+    background: #1e293b;
+    color: #f87171;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.alert-history td {
+    color: #e2e8f0;
+}
+
+.alert-history tbody tr {
+    transition: background 0.2s;
+}
+
+.alert-history tbody tr:hover {
+    background: #1e293b;
+}
+
+
+/* ALERT ACTION BUTTONS */
+
+.alert-history .alert-action-button {
+    display: inline-block;
+    width: auto;
+    padding: 9px 13px;
+    margin: 3px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* INVESTIGATE BUTTON */
+
+.alert-history .alert-action-button:first-child {
+    background: #2563eb;
+}
+
+.alert-history .alert-action-button:first-child:hover {
+    background: #1d4ed8;
+}
+
+
+/* RESOLVE BUTTON */
+
+.alert-history .alert-action-button:last-child {
+    background: #15803d;
+}
+
+.alert-history .alert-action-button:last-child:hover {
+    background: #166534;
+}
+
+
+/* REOPEN BUTTON */
+
+.alert-history .alert-action-button:only-child {
+    background: #475569;
+}
+
+.alert-history .alert-action-button:only-child:hover {
+    background: #64748b;
+}
+
+
+/* ==========================================
+   THREAT ANALYTICS DASHBOARD
+========================================== */
+
+.analytics-section > p {
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.analytics-stats {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================
+   CHART GRID
+========================================== */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.chart-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.chart-card h3 {
+    color: #60a5fa;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.chart-card > p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+
+/* ==========================================
+   CHART CONTAINERS
+========================================== */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+
+.full-chart {
+    grid-column: 1 / -1;
+}
+
+.summary-chart-container {
+    height: 280px;
+}
+
+#analytics-status {
+    color: #4ade80;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   DETECTION HISTORY
+========================================== */
+
+.history-section {
+    margin-top: 30px;
+}
+
+.history-section > p {
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+#history-summary {
+    margin: 15px 0;
+    color: #4ade80;
+    font-weight: bold;
+}
+
+
+/* COMMON TABLE CONTAINER */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+
+/* DETECTION HISTORY TABLE */
+
+.history-section table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.history-section th,
+.history-section td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+    font-size: 14px;
+}
+
+.history-section th {
+    background: #1e293b;
+    color: #60a5fa;
+    font-weight: bold;
+}
+
+.history-section td {
+    color: #e2e8f0;
+}
+
+.history-section tbody tr:hover {
+    background: #1e293b;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.footer p {
+    margin: 5px 0;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN - TABLETS
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .alert-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-chart {
+        grid-column: auto;
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .header {
+        padding: 25px 10px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .header h2 {
+        font-size: 20px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .alert-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .alert-stats .card p {
+        font-size: 24px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .alert-history {
+        padding: 14px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .alert-history .alert-action-button {
+        width: auto;
+        margin: 4px 2px;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 420px) {
+
+    .alert-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .section h2 {
+        font-size: 20px;
+    }
+
+}

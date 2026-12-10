@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield AI | Cybersecurity Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>CyberShield AI</h1>
+        <p class="subtitle">
+            Agentic AI Cybersecurity Threat Detection System
+        </p>
+        <h2>Network Intrusion Detection Dashboard</h2>
+    </header>
+
+    <!-- SECURITY OVERVIEW -->
+    <section class="section">
+        <h2>Security Overview</h2>
+
+        <div class="stats">
+            <div class="card">
+                <h3>Total Network Records</h3>
+                <p id="total-traffic">Loading...</p>
+            </div>
+
+            <div class="card threat-card">
+                <h3>PortScan Records</h3>
+                <p id="threat-count">Loading...</p>
+            </div>
+
+            <div class="card safe-card">
+                <h3>Benign Records</h3>
+                <p id="safe-traffic">Loading...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SYSTEM STATUS -->
+    <section class="section">
+        <h2>System Status</h2>
+
+        <div class="status">
+            <span class="status-indicator"></span>
+            <span id="status">Checking system status...</span>
+        </div>
+    </section>
+
+    <!-- NETWORK THREAT DETECTION -->
+    <section class="section detection-section">
+
+        <h2>Network Threat Detection</h2>
+
+        <p>
+            Select a network traffic record from the CIC-IDS2017
+            dataset and analyze it using the trained Random Forest model.
+        </p>
+
+        <!-- SAMPLE SELECTION -->
+        <div class="sample-selection">
+
+            <h3>Select a Detection Sample</h3>
+
+            <label for="sample-type">Sample Type:</label>
+
+            <select id="sample-type" onchange="toggleCustomSample()">
+                <option value="random">Random Sample</option>
+                <option value="benign">Benign Sample</option>
+                <option value="portscan">PortScan Sample</option>
+                <option value="custom">Custom Sample Index</option>
+            </select>
+
+            <div id="custom-sample-container" style="display: none;">
+
+                <label for="custom-sample-index">
+                    Enter Sample Index:
+                </label>
+
+                <input
+                    type="number"
+                    id="custom-sample-index"
+                    min="0"
+                    placeholder="Example: 1449">
+
+                <p>
+                    Enter a valid dataset index between
+                    0 and the total number of records minus 1.
+                </p>
+
+            </div>
+
+        </div>
+
+        <button
+            id="detect-button"
+            onclick="runDetection()">
+
+            Run Threat Detection
+
+        </button>
+
+        <div id="detection-result" class="detection-result">
+            Select a sample type and click Run Threat Detection.
+        </div>
+
+    </section>
+
+    <!-- THREAT ALERT MANAGEMENT -->
+    <section class="section alert-section">
+
+        <h2>Threat Alert Management</h2>
+
+        <p>
+            Monitor automatically generated HIGH-risk security
+            alerts and manage their investigation status.
+        </p>
+
+        <div class="stats alert-stats">
+
+            <div class="card threat-card">
+                <h3>Total Alerts</h3>
+                <p id="alerts-total">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Open Alerts</h3>
+                <p id="alerts-open">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Investigating</h3>
+                <p id="alerts-investigating">0</p>
+            </div>
+
+            <div class="card safe-card">
+                <h3>Resolved Alerts</h3>
+                <p id="alerts-resolved">0</p>
+            </div>
+
+        </div>
+
+        <div class="alert-history">
+
+            <h3>Security Alert History</h3>
+
+            <p>
+                HIGH-risk detections are automatically recorded
+                as security alerts.
+            </p>
+
+            <div id="alerts-status">Loading threat alerts...</div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Alert ID</th>
+                            <th>Detection ID</th>
+                            <th>Timestamp</th>
+                            <th>Threat Type</th>
+                            <th>Risk Score</th>
+                            <th>Risk Level</th>
+                            <th>Alert Message</th>
+                            <th>Alert Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="alerts-table-body">
+                        <tr>
+                            <td colspan="9">Loading alerts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SECURITY AUDIT LOGS -->
+    <section class="section audit-section">
+
+        <h2>Security Audit Logs</h2>
+
+        <p>
+            Track and review important security operations
+            performed by the CyberShield AI system.
+        </p>
+
+        <div class="stats audit-stats">
+
+            <div class="card">
+                <h3>Total Audit Events</h3>
+                <p id="audit-total">0</p>
+            </div>
+
+            <div class="card threat-card">
+                <h3>Threat Events</h3>
+                <p id="audit-threats">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Alert Events</h3>
+                <p id="audit-alerts">0</p>
+            </div>
+
+        </div>
+
+        <div class="audit-history">
+
+            <h3>Audit Event History</h3>
+
+            <p>
+                Security detections, alert creation and alert
+                status changes are recorded automatically.
+            </p>
+
+            <div id="audit-status">Loading audit logs...</div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Audit ID</th>
+                            <th>Timestamp</th>
+                            <th>Event Type</th>
+                            <th>Description</th>
+                            <th>Detection ID</th>
+                            <th>Alert ID</th>
+                            <th>Performed By</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="audit-table-body">
+                        <tr>
+                            <td colspan="7">Loading audit records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- THREAT ANALYTICS -->
+    <section class="section analytics-section">
+
+        <h2>Threat Analytics Dashboard</h2>
+
+        <p>
+            Visual analysis of saved network threat detection results.
+        </p>
+
+        <div class="stats analytics-stats">
+
+            <div class="card">
+                <h3>Total Detections</h3>
+                <p id="analytics-total">0</p>
+            </div>
+
+            <div class="card safe-card">
+                <h3>Benign Detections</h3>
+                <p id="analytics-benign">0</p>
+            </div>
+
+            <div class="card threat-card">
+                <h3>Threat Detections</h3>
+                <p id="analytics-threats">0</p>
+            </div>
+
+        </div>
+
+        <div class="charts-grid">
+
+            <div class="chart-card">
+                <h3>Prediction Distribution</h3>
+
+                <p>
+                    Comparison of benign and malicious predictions.
+                </p>
+
+                <div class="chart-container">
+                    <canvas id="predictionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Threat Severity Distribution</h3>
+
+                <p>
+                    Distribution of detection severity levels.
+                </p>
+
+                <div class="chart-container">
+                    <canvas id="severityChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card full-chart">
+                <h3>Detection Summary</h3>
+
+                <p>
+                    Total, benign and threat detection comparison.
+                </p>
+
+                <div class="chart-container summary-chart-container">
+                    <canvas id="summaryChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="analytics-status">Loading analytics...</p>
+
+    </section>
+
+    <!-- DETECTION HISTORY -->
+    <section class="section history-section">
+
+        <h2>Detection History</h2>
+
+        <p>
+            Previously detected network traffic records
+            saved in the CyberShield AI database.
+        </p>
+
+        <div id="history-summary">Loading detection history...</div>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Timestamp</th>
+                        <th>Prediction</th>
+                        <th>Actual Label</th>
+                        <th>Confidence</th>
+                        <th>Severity</th>
+                        <th>Risk Score</th>
+                        <th>Risk Level</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="history-table-body">
+                    <tr>
+                        <td colspan="9">Loading records...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            CyberShield AI | Agentic AI Cybersecurity
+            Threat Detection System
+        </p>
+
+        <p>Offline Dataset Demonstration</p>
+
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
